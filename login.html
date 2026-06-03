@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>User Login</h1>
+
+<input type="email" id="email" placeholder="Enter Email"><br><br>
+
+<input type="password" id="password" placeholder="Enter Password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<script>
+
+function login()
+{
+    let storedUser =
+    JSON.parse(localStorage.getItem("user"));
+
+    let email =
+    document.getElementById("email").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    if(
+        storedUser &&
+        storedUser.email === email &&
+        storedUser.password === password
+    )
+    {
+        alert("Login Successful!");
+    }
+    else
+    {
+        alert("Invalid Email or Password!");
+    }
+}
+
+</script>
+
+</body>
+</html>

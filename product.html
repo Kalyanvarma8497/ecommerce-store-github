@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Product Details</h1>
+
+<div class="product">
+
+    <h2>Headphones</h2>
+
+    <p>
+        High-quality wireless headphones with
+        excellent sound and battery backup.
+    </p>
+
+    <h3>Price: ₹999</h3>
+
+    <button onclick="addToCart()">
+        Add to Cart
+    </button>
+
+</div>
+
+<script>
+
+function addToCart()
+{
+    let cart =
+    JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name:"Headphones",
+        price:999
+    });
+
+    localStorage.setItem("cart",
+    JSON.stringify(cart));
+
+    alert("Added to Cart!");
+}
+
+</script>
+
+</body>
+</html>
